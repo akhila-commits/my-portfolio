@@ -11,6 +11,7 @@ import { GithubIcon } from "@/components/icons/GithubIcon";
 import { cn } from "@/lib/utils";
 
 const BAR_HEIGHTS = [38, 62, 48, 82, 68, 92, 76];
+const BAR_ALT_HEIGHTS = [58, 42, 74, 54, 88, 64, 90];
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -139,7 +140,7 @@ export function Hero() {
             </div>
 
             <GlassCard gradientBorder className="relative overflow-hidden p-5 sm:p-6">
-              <div className="mb-4 flex items-center justify-between">
+              <div className="mb-4 flex items-center justify-between pr-12">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
                   <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -152,19 +153,37 @@ export function Hero() {
               <div className="rounded-xl border border-fg/10 bg-surface-2/50 p-4">
                 <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-muted">
                   <span>throughput</span>
-                  <span className="text-cyan">live</span>
+                  <span className="inline-flex items-center gap-1.5 text-cyan">
+                    <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                      {!reduced && (
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-75" />
+                      )}
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cyan" />
+                    </span>
+                    live
+                  </span>
                 </div>
                 <div className="flex h-24 items-end gap-2" aria-hidden="true">
                   {BAR_HEIGHTS.map((height, i) => (
                     <motion.div
                       key={i}
                       initial={reduced ? { height: `${height}%` } : { height: 0 }}
-                      animate={{ height: `${height}%` }}
-                      transition={{
-                        duration: 0.65,
-                        delay: reduced ? 0 : 0.08 * i,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
+                      animate={
+                        reduced
+                          ? { height: `${height}%` }
+                          : { height: [`${height}%`, `${BAR_ALT_HEIGHTS[i]}%`, `${height}%`] }
+                      }
+                      transition={
+                        reduced
+                          ? { duration: 0 }
+                          : {
+                              duration: 2.8 + (i % 3) * 0.45,
+                              delay: 0.1 * i,
+                              repeat: Infinity,
+                              repeatType: "mirror",
+                              ease: "easeInOut",
+                            }
+                      }
                       className="flex-1 rounded-t-md bg-gradient-to-t from-indigo/70 to-cyan"
                     />
                   ))}
@@ -179,7 +198,7 @@ export function Hero() {
                   </p>
                   <svg
                     viewBox="0 0 180 56"
-                    className="h-14 w-full"
+                    className="h-14 w-full overflow-visible"
                     fill="none"
                     aria-hidden="true"
                   >
@@ -196,8 +215,37 @@ export function Hero() {
                       strokeLinecap="round"
                       strokeDasharray={220}
                       initial={reduced ? { strokeDashoffset: 0 } : { strokeDashoffset: 220 }}
-                      animate={{ strokeDashoffset: 0 }}
-                      transition={{ duration: 1.2, ease: "easeInOut" }}
+                      animate={
+                        reduced
+                          ? { strokeDashoffset: 0 }
+                          : { strokeDashoffset: [220, 0, 0, 220] }
+                      }
+                      transition={
+                        reduced
+                          ? { duration: 0 }
+                          : {
+                              duration: 5.5,
+                              times: [0, 0.35, 0.8, 1],
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                            }
+                      }
+                    />
+                    <motion.circle
+                      cx="176"
+                      cy="6"
+                      r="3.5"
+                      fill="rgb(var(--cyan))"
+                      animate={
+                        reduced
+                          ? { opacity: 1 }
+                          : { opacity: [0.35, 1, 0.35], scale: [0.85, 1.25, 0.85] }
+                      }
+                      transition={
+                        reduced
+                          ? { duration: 0 }
+                          : { duration: 2, repeat: Infinity, ease: "easeInOut" }
+                      }
                     />
                   </svg>
                 </div>
@@ -222,8 +270,16 @@ export function Hero() {
                       strokeLinecap="round"
                       strokeDasharray={113}
                       initial={reduced ? { strokeDashoffset: 24 } : { strokeDashoffset: 113 }}
-                      animate={{ strokeDashoffset: 24 }}
-                      transition={{ duration: 1.1, ease: "easeOut" }}
+                      animate={
+                        reduced
+                          ? { strokeDashoffset: 24 }
+                          : { strokeDashoffset: [22, 46, 22] }
+                      }
+                      transition={
+                        reduced
+                          ? { duration: 0 }
+                          : { duration: 3.4, repeat: Infinity, ease: "easeInOut" }
+                      }
                     />
                   </svg>
                 </div>
