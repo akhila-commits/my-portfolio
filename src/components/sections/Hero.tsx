@@ -194,8 +194,9 @@ export function Hero() {
                       stroke="url(#spark-grad)"
                       strokeWidth="2.5"
                       strokeLinecap="round"
-                      initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
+                      strokeDasharray={220}
+                      initial={reduced ? { strokeDashoffset: 0 } : { strokeDashoffset: 220 }}
+                      animate={{ strokeDashoffset: 0 }}
                       transition={{ duration: 1.2, ease: "easeInOut" }}
                     />
                   </svg>
