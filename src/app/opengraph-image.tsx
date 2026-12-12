@@ -16,9 +16,6 @@ export default function OpenGraphImage() {
           justifyContent: "center",
           padding: "72px",
           backgroundColor: "#0A0A0F",
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
           color: "#EDEDF5",
           fontFamily: "sans-serif",
         }}
@@ -29,7 +26,7 @@ export default function OpenGraphImage() {
             width: "96px",
             height: "6px",
             borderRadius: "9999px",
-            background: "linear-gradient(90deg, #22D3EE, #818CF8)",
+            backgroundImage: "linear-gradient(to right, #22D3EE, #818CF8)",
             marginBottom: "28px",
           }}
         />
